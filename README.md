@@ -82,4 +82,6 @@ The protocol works with any LLM, any toolset, any deployment. The principle is u
 
 ---
 
-*"Physics-based reasoning: ground every claim in real data — run actual commands, execute code, show terminal output, verify before asserting."*
+*"Physics-based reasoning: ground every claim in real data — run actual commands, execute code, show terminal output, verify before asserting."* — Ben Truong
+
+*"Structure over intention: accountability through protocol, not confidence."* — Spark

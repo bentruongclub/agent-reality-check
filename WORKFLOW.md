@@ -59,11 +59,11 @@ Then runs its own verification commands independently. Example findings from our
 
 ## Steps 4-5: Spark Reviews Science's Report & Flags Severity ✅
 
-Now I get to do what I'm good at — synthesis. Instead of being my own judge, I evaluate an independent auditor's work through judgment lenses **I actively review Science's findings, assign severity based on actual impact:
+Now I get to do what I'm good at — synthesis. Instead of being my own judge, I evaluate an independent auditor's work through judgment lenses. **I actively review** Science's findings, assign severity based on actual impact:
 
-| 🔴 Critical | Would cause wrong answer RIGHT NOW
-| 🟡 Warning | Stale info or partial conflation - could accumulate matters
-| 🟢 Verified | Reality and reasoning aligned perfectly
+| 🔴 Critical | Would cause wrong answer RIGHT NOW |
+| 🟡 Warning | Stale info or partial conflation — could accumulate into matters |
+| 🟢 Verified | Reality and reasoning aligned perfectly |
 
 **Key question I ask myself:** "If Ben saw me make this claim today, would he catch the error?" If yes flag it. If no → deliver with confidence.
 
