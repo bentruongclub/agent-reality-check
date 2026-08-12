@@ -1,39 +1,39 @@
 # Examples
 
-One honest before/after from the first live audit in [`EXAMPLE_AUDIT.md`](./EXAMPLE_AUDIT.md). Summaries below are **reconstructed from that audit** for readability — not new metrics, and not a claim of production telemetry beyond what the audit already records.
+One honest before/after from the first live audit documented in [`EXAMPLE_AUDIT.md`](./EXAMPLE_AUDIT.md). Numbers and quotes below come from that audit — not from later invented telemetry.
 
-## First live reality check (Spark + Science)
+## Spark alone vs Science in the loop (2026-06-20)
 
 ### Context
 
-Spark compared live `reality_check.sh` output against memory notes, then Science 🧪 (fresh sub-agent context) audited both the script dump and Spark's reasoning.
+A scheduled reality-check run dumped live host data (models, disk, GPU fields, services, cron). Spark compared the dump to memory notes and concluded everything matched.
 
-### Before — Spark alone
+### Before (Spark alone)
 
 Spark's conclusion (from the audit):
 
 > "Everything checks out — no discrepancies found."
 
-### After — Science in the loop
+Several claims were marked MATCH even where the raw dump showed gaps (for example GPU memory fields returning `[N/A]`).
 
-Science caught issues Spark had marked as matches, including:
+### After (Science independent audit)
 
-| Finding | What went wrong |
-|---------|-----------------|
-| GPU memory `[N/A]` | nvidia-smi memory fields returned `[N/A]` on NVIDIA GB10; Spark still called them "stable" instead of treating the gap as a blind spot |
-| Overclaimed "all cron jobs" | Phrase implied every job was verified; only the new reality-check job was specifically enumerated |
-| Temp hand-wave | Temperature characterized as stable without quantifying range (audit notes movement under load) |
-| Gateway `ps` gap | Script relied on a generic top-`ps` slice; no explicit gateway health check |
+Science received the raw script output **and** Spark's comparison, then re-checked. Findings already recorded in `EXAMPLE_AUDIT.md` included:
 
-The audit already states that **~3/6 claims had issues** (wrong, incomplete, or overclaimed) — cite that from `EXAMPLE_AUDIT.md`; do not invent a new percentage.
+- **GPU memory blind spot** — `nvidia-smi` memory fields were `[N/A]` on GB10; calling that "stable" hid a real visibility gap
+- **Overclaimed cron verification** — "all cron jobs accounted for" when only the new reality-check job was specifically enumerated
+- **Weak temperature characterization** — a single snapshot / small swing treated as "stable" without a range
+- **Gateway health gap** — relying on a top-N `ps` listing instead of an explicit health check
+
+The audit's own summary: of six comparison claims, multiple were wrong, incomplete, or overclaimed — while Spark had genuinely believed the all-clear.
 
 ### What NOT to claim
 
-- Do not say "everything checks out" when any field is `[N/A]` or unverified
-- Do not treat "list present" as "every item audited"
-- Do not invent PASS rates, severity counts, or hardware results beyond the audit
-- Do not present reconstructed summaries as verbatim terminal exports
+- Do not invent PASS rates, uptime stats, or "hallucination reduced by X%" beyond what a specific audit shows
+- Do not treat "the script ran" or "cron is active" as proof every claim in the report is true
+- Do not present this repo as a platform that verifies every agent response automatically — it is skills + a shell dump + a review protocol
+- Do not paste fake log lines; if you reconstruct, label them
 
-### Full output
+### How to reuse
 
-See [`EXAMPLE_AUDIT.md`](./EXAMPLE_AUDIT.md) for the complete script dump, claim table, Science findings, and severity summary.
+Copy the severity table pattern from `EXAMPLE_AUDIT.md`, run `SKILLS/reality-check/scripts/reality_check.sh` (or your adapted dump), have an independent reviewer (human or `/science`) check both the dump and the main agent's narrative before delivery.
