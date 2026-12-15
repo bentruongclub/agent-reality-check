@@ -3,7 +3,7 @@
 # Usage:
 #   ./install.sh                 # install to ~/.grok/skills (default)
 #   ./install.sh --target cursor # ~/.cursor/skills
-#   ./install.sh --target project# ./.cursor/skills (cwd)
+#   ./install.sh --target project # ./.cursor/skills (cwd)
 #   ./install.sh --target hermes # ~/.hermes/skills
 #   ./install.sh --target all    # grok + cursor home
 #   ./install.sh --dry-run
@@ -14,13 +14,18 @@ TARGET="grok"
 DRY_RUN=0
 
 usage() {
-  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+  awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"
   exit "${1:-0}"
 }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --target) TARGET="${2:-}"; shift 2 ;;
+    --target)
+      if [[ $# -lt 2 ]]; then
+        echo "--target needs a value (grok|cursor|project|hermes|all)" >&2
+        exit 1
+      fi
+      TARGET="$2"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
     -h|--help) usage 0 ;;
     *) echo "Unknown arg: $1" >&2; usage 1 ;;
